@@ -30,6 +30,24 @@ def _test_and_raise_besides_file_not_exists(e: github.GithubException):
     raise e
 
 
+PYPI_SOURCE_PREFIX = "https://pypi.io/packages/source/"
+
+
+def _find_pypi_source_url(sources_section):
+    """Return the last PyPI source URL in a recipe's source section, if any."""
+    url = None
+    for source_section in sources_section:
+        if str(source_section.get("url")).startswith(PYPI_SOURCE_PREFIX):
+            url = source_section["url"]
+    return url
+
+
+def _pypi_name_from_url(url):
+    """Extract the PyPI name from URLs like `.../source/b/build/build-0.4.0.tar.gz`."""
+    parts = url.split("/")
+    return parts[6] if len(parts) > 6 else None
+
+
 def _lint_recipes(gh, pr):
     lints = defaultdict(list)
     hints = defaultdict(list)
@@ -184,22 +202,9 @@ def _lint_recipes(gh, pr):
                     "please discuss with @conda-forge/bioconda-recipes."
                 )
 
-            url = None
-            if recipe_version == 1:
-                for source_section in sources_section:
-                    if str(source_section.get("url")).startswith(
-                        "https://pypi.io/packages/source/"
-                    ):
-                        url = source_section["url"]
-            else:
-                for source_section in sources_section:
-                    if str(source_section.get("url")).startswith(
-                        "https://pypi.io/packages/source/"
-                    ):
-                        url = source_section["url"]
-            if url:
-                # get pypi name from  urls like "https://pypi.io/packages/source/b/build/build-0.4.0.tar.gz"
-                pypi_name = url.split("/")[6]
+            url = _find_pypi_source_url(sources_section)
+            pypi_name = _pypi_name_from_url(url) if url else None
+            if pypi_name:
                 mapping_request = requests.get(
                     "https://raw.githubusercontent.com/regro/cf-graph-countyfair/master/mappings/pypi/name_mapping.yaml"
                 )
