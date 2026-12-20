@@ -1,4 +1,5 @@
 import argparse
+import itertools
 import os
 
 import github
@@ -69,16 +70,12 @@ if __name__ == "__main__":
             # sha+head repo but limit the search since staged-recipes
             # gets tons of PRs.
             max_tries = 50
-            num_tries = 0
-            for _pr in base_repo.get_pulls():
+            for _pr in itertools.islice(base_repo.get_pulls(), max_tries):
                 if (
                     _pr.head.sha == args.head_sha
                     and _pr.head.repo.full_name == head_repo.full_name
                 ):
                     pr = _pr
-                    break
-                num_tries += 1
-                if num_tries == max_tries:
                     break
 
         if pr is not None:
