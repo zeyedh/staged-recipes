@@ -29,6 +29,8 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
+    # Fire-and-forget: we only need the request to be sent, not answered,
+    # so a timeout is the expected outcome and is ignored.
     try:
         requests.post(
             "https://conda-forge.herokuapp.com/staged-recipes/merge-queue-linting-hook",
