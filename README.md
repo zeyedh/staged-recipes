@@ -28,7 +28,7 @@ for Python/R packages, [linting](#linting-recipes-with-conda-smithy), and [build
    - the [v0 example recipe](recipes/example-v0-deprecated) is _deprecated_ and retained only for exceptional cases
    - read the [FAQ](https://github.com/conda-forge/staged-recipes#faq)
    - search for [examples on GitHub](https://github.com/search?q=org%3Aconda-forge+path%3Arecipe.yaml+&type=code)
-   - visit our [documentation](http://conda-forge.org/docs/maintainer/adding_pkgs.html#)
+   - visit our [documentation](https://conda-forge.org/docs/maintainer/adding_pkgs.html)
 4. (recommended) Try to build the feedstock [locally](#local-debugging).
 5. Open a pull request, paying attention to the checklist. Building of your
    package will be tested on Linux, macOS, and Windows.
