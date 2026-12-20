@@ -182,13 +182,13 @@ def build_all(recipes_dir, arch):
 
     if deployment_version != (0, 0):
         deployment_version = ".".join([str(x) for x in deployment_version])
-        print("Overriding MACOSX_DEPLOYMENT_TARGET to be ", deployment_version)
+        print("Overriding MACOSX_DEPLOYMENT_TARGET to be", deployment_version)
         variant_text += "\nMACOSX_DEPLOYMENT_TARGET:\n"
         variant_text += f'- "{deployment_version}"\n'
 
     if sdk_version != (0, 0):
         sdk_version = ".".join([str(x) for x in sdk_version])
-        print("Overriding MACOSX_SDK_VERSION to be ", sdk_version)
+        print("Overriding MACOSX_SDK_VERSION to be", sdk_version)
         variant_text += "\nMACOSX_SDK_VERSION:\n"
         variant_text += f'- "{sdk_version}"\n'
 
