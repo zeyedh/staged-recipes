@@ -21,7 +21,11 @@ ROOT = (HERE / ".." / ".." / "..").absolute()
 def _test_and_raise_besides_file_not_exists(e: github.GithubException):
     if isinstance(e, github.UnknownObjectException):
         return
-    if e.status == 404 and "No object found" in e.data["message"]:
+    if (
+        e.status == 404
+        and isinstance(e.data, dict)
+        and "No object found" in e.data.get("message", "")
+    ):
         return
     raise e
 
