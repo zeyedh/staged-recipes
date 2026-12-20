@@ -1,4 +1,5 @@
 import argparse
+import difflib
 import os
 import sys
 from collections import defaultdict
@@ -100,8 +101,6 @@ def _lint_recipes(gh, pr):
         text=True,
     ).rstrip()
     if original_environment_yaml != pixi_exported_env_yaml:
-        import difflib
-
         _orig_lines = original_environment_yaml.splitlines(keepends=True)
         _expt_lines = pixi_exported_env_yaml.splitlines(keepends=True)
         print("environment diff:", flush=True)
