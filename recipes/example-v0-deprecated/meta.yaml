@@ -23,7 +23,7 @@ source:
   # sha256 is the preferred checksum -- you can get it for a file with:
   #  `openssl sha256 <file name>`.
   # You may need the openssl package, available on conda-forge:
-  #  `conda install openssl -c conda-forge``
+  #  `conda install openssl -c conda-forge`
 
 build:
   # Uncomment the following line if the package is pure Python and the recipe is exactly the same for all platforms.
