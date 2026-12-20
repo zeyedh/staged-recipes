@@ -417,7 +417,7 @@ def build_folders_rattler_build(
         atexit.register(os.unlink, fp.name)
 
     # Execute rattler-build.
-    subprocess.run(args + ["--variant-config", fp.name], check=True)
+    subprocess.run([*args, "--variant-config", fp.name], check=True)
 
 
 def check_recipes_in_correct_dir(root_dir, correct_dir):
@@ -462,7 +462,7 @@ def read_mambabuild(recipes_dir):
         else:
             conda_build_tools.append("conda-build")
     if conda_build_tools:
-        return all([tool == "mambabuild" for tool in conda_build_tools])
+        return all(tool == "mambabuild" for tool in conda_build_tools)
     return False
 
 
