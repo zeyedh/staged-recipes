@@ -268,9 +268,10 @@ If your package is on [PyPI](https://pypi.org), you can get the sha256 hash from
 
 You can also generate a hash from the command line on Linux (and Mac if you install the necessary tools below). If you go this route, the `sha256` hash is preferable to the `md5` hash.
 
-To generate the `md5` hash: `md5 your_sdist.tar.gz`
+To generate the `md5` hash: `md5sum your_sdist.tar.gz` (Linux) or `md5 your_sdist.tar.gz` (macOS)
 
 To generate the `sha256` hash: `openssl sha256 your_sdist.tar.gz`
+(or `sha256sum your_sdist.tar.gz` on Linux, `shasum -a 256 your_sdist.tar.gz` on macOS)
 
 You may need the openssl package, available on conda-forge:
 `conda install openssl -c conda-forge`
