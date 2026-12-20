@@ -30,15 +30,12 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 """
 
-from __future__ import print_function, division
-
 import logging
 import os
 import importlib.resources
 import re
 import subprocess
 import functools
-from functools import lru_cache
 
 from frozendict import frozendict, deepfreeze
 import networkx as nx
@@ -126,7 +123,7 @@ def _get_base_folders(base_dir, changed_files):
         try:
             find_recipe(os.path.join(base_dir, f))
             recipe_dirs.append(f)
-        except IOError:
+        except OSError:
             pass
     return recipe_dirs
 
@@ -243,7 +240,7 @@ _rendered_recipes = {}
 
 
 @freezeargs
-@lru_cache(maxsize=None)
+@functools.cache
 def _get_or_render_metadata(meta_file_or_recipe_dir, worker, finalize, config=None):
     global _rendered_recipes
     platform = worker["platform"]
@@ -278,7 +275,7 @@ def add_recipe_to_graph(
         rendered = _get_or_render_metadata(
             recipe_dir, worker, config=config, finalize=finalize
         )
-    except (IOError, SystemExit):
+    except (OSError, SystemExit):
         log.exception("invalid recipe dir: %s", recipe_dir)
         raise
 
@@ -506,7 +503,7 @@ def _fix_any(value, config):
     return value
 
 
-@lru_cache(maxsize=None)
+@functools.cache
 def _installable(name, version, build_string, config, conda_resolve):
     """Can Conda install the package we need?"""
     ms = MatchSpec(
@@ -691,7 +688,7 @@ def expand_run(
             try:
                 find_recipe(os.path.join(recipes_dir, recipe_dir))
                 recipe_dirs.append(recipe_dir)
-            except IOError:
+            except OSError:
                 pass
 
         # constructing the graph for build will automatically also include the test deps
