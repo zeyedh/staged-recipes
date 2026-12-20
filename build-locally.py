@@ -75,7 +75,7 @@ def verify_config(ns):
     if ns.config in valid_configs:
         print("Using " + ns.config + " configuration")
         return
-    elif len(valid_configs) == 1:
+    elif ns.config is None and len(valid_configs) == 1:
         ns.config = valid_configs.pop()
         print("Found " + ns.config + " configuration")
     elif ns.config is None:
