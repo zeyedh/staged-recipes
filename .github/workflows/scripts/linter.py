@@ -52,8 +52,8 @@ def _pypi_name_from_url(url):
 def _lint_recipes(gh, pr):
     lints = defaultdict(list)
     hints = defaultdict(list)
-    fnames = set(f.filename for f in pr.get_files())
-    labels = set(label.name for label in pr.get_labels())
+    fnames = {f.filename for f in pr.get_files()}
+    labels = {label.name for label in pr.get_labels()}
     extra_edits = False
     example_recipes = [
         "recipes/example-v0-deprecated/meta.yaml",
@@ -162,13 +162,11 @@ def _lint_recipes(gh, pr):
         if recipe_name:
             cf = gh.get_user("conda-forge")
 
-            for name in set(
-                [
-                    recipe_name,
-                    recipe_name.replace("-", "_"),
-                    recipe_name.replace("_", "-"),
-                ]
-            ):
+            for name in {
+                recipe_name,
+                recipe_name.replace("-", "_"),
+                recipe_name.replace("_", "-"),
+            }:
                 try:
                     if cf.get_repo(f"{name}-feedstock"):
                         existing_recipe_name = name
