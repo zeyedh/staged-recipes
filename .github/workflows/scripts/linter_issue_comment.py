@@ -46,9 +46,7 @@ if __name__ == "__main__":
                 logging.exception(
                     "Could not rerun staged-recipes linter for PR %d!",
                     args.pr_num,
-                    exc_info=e,
                 )
-            pass
     else:
         logging.warning(
             "Could not find a staged-recipes linter run for PR %d!",
