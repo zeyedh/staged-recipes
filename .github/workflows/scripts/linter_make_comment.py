@@ -12,7 +12,7 @@ def _get_latest_run_summary(repo, workflow_run_id):
         return ""
     job = jobs[-1]
 
-    r = requests.get(job.logs_url())
+    r = requests.get(job.logs_url(), timeout=60)
 
     summary = ""
     in_summary = False
