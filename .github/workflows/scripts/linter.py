@@ -84,10 +84,14 @@ def _lint_recipes(gh, pr):
     # 2. Make sure the new recipe is in the right directory
     for fname in fnames:
         if (
-            fname.startswith("recipes/example-v0-deprecated/")
-            or fname.startswith("recipes/example-v1/")
-            or fname.startswith("recipes/meta.y")
-            or fname.startswith("recipes/recipe.y")
+            fname.startswith(
+                (
+                    "recipes/example-v0-deprecated/",
+                    "recipes/example-v1/",
+                    "recipes/meta.y",
+                    "recipes/recipe.y",
+                )
+            )
         ) and fname not in example_recipes:
             lints[fname].append(
                 "Please put your recipe in its own directory in the `recipes/` directory as "
@@ -301,13 +305,13 @@ please add a `maintenance` label to the PR.\n"""
         lint_message = ""
         hint_message = ""
 
-        if fname in lints and lints[fname]:
+        if lints.get(fname):
             lint_message = "  - lints:\n"
             for lint in lints[fname]:
                 if lint:
                     lint_message += f"    - {lint}\n"
 
-        if fname in hints and hints[fname]:
+        if hints.get(fname):
             hint_message = "  - hints:\n"
             for hint in hints[fname]:
                 if hint:
