@@ -1,4 +1,4 @@
-# disable autofixing PRs, commenting "pre-commit.ci autofix" on a pull request triggers a autofix
+# disable autofixing PRs, commenting "pre-commit.ci autofix" on a pull request triggers an autofix
 ci:
   autofix_prs: false
 repos:
