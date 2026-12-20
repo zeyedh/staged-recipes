@@ -205,10 +205,14 @@ def _lint_recipes(gh, pr):
             url = _find_pypi_source_url(sources_section)
             pypi_name = _pypi_name_from_url(url) if url else None
             if pypi_name:
-                mapping_request = requests.get(
-                    "https://raw.githubusercontent.com/regro/cf-graph-countyfair/master/mappings/pypi/name_mapping.yaml"
-                )
-                if mapping_request.status_code == 200:
+                try:
+                    mapping_request = requests.get(
+                        "https://raw.githubusercontent.com/regro/cf-graph-countyfair/master/mappings/pypi/name_mapping.yaml",
+                        timeout=60,
+                    )
+                except requests.RequestException:
+                    mapping_request = None
+                if mapping_request is not None and mapping_request.status_code == 200:
                     mapping_raw_yaml = mapping_request.content
                     mapping = get_yaml().load(mapping_raw_yaml)
                     for pkg in mapping:
