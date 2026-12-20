@@ -352,11 +352,8 @@ def build_folders(recipes_dir, folders, arch, channel_urls):
     print("Resolved dependencies, will be built in the following order:")
     print("    " + "\n    ".join(order))
 
-    d = OrderedDict()
-    for node in order:
-        d[G.nodes[node]["meta"].meta_path] = 1
-
-    for recipe in d.keys():
+    recipes = dict.fromkeys(G.nodes[node]["meta"].meta_path for node in order)
+    for recipe in recipes:
         conda_build.api.build([recipe], config=get_config(arch, channel_urls))
 
 
