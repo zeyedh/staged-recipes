@@ -90,16 +90,16 @@ def verify_config(ns):
         print(f"filtering for '{choices_filter}.yaml' configs")
     print(f"valid configs are {valid_configs}")
     if ns.config in valid_configs:
-        print("Using " + ns.config + " configuration")
+        print(f"Using {ns.config} configuration")
         return
     elif ns.config is None and len(valid_configs) == 1:
         ns.config = valid_configs.pop()
-        print("Found " + ns.config + " configuration")
+        print(f"Found {ns.config} configuration")
     elif ns.config is None:
         ns.config = prompt_for_config(valid_configs)
         print(f"selected {ns.config}")
     else:
-        raise ValueError("config " + ns.config + " is not valid")
+        raise ValueError(f"config {ns.config} is not valid")
     if (
         ns.config.startswith("osx")
         and platform.system() == "Darwin"
