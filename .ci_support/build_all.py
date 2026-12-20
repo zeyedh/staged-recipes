@@ -69,7 +69,7 @@ def build_all(recipes_dir, arch):
         meta_yaml = os.path.join(recipes_dir, folder, "meta.yaml")
         if os.path.exists(meta_yaml):
             has_meta_yaml = True
-            with open(meta_yaml, "r", encoding="utf-8") as f:
+            with open(meta_yaml, encoding="utf-8") as f:
                 text = "".join(f.readlines())
                 if "cuda" in text:
                     found_cuda = True
@@ -79,7 +79,7 @@ def build_all(recipes_dir, arch):
         recipe_yaml = os.path.join(recipes_dir, folder, "recipe.yaml")
         if os.path.exists(recipe_yaml):
             has_recipe_yaml = True
-            with open(recipe_yaml, "r", encoding="utf-8") as f:
+            with open(recipe_yaml, encoding="utf-8") as f:
                 text = "".join(f.readlines())
                 if "cuda" in text:
                     found_cuda = True
@@ -93,7 +93,7 @@ def build_all(recipes_dir, arch):
         cbc = os.path.join(recipes_dir, folder, "conda_build_config.yaml")
         if os.path.exists(cbc):
             has_conda_build_config_or_conda_forge_yml = True
-            with open(cbc, "r") as f:
+            with open(cbc) as f:
                 lines = f.readlines()
             pat = re.compile(
                 r"^([^\#]*?)\s+\#\s\[.*(not\s(linux|unix)|(?<!not\s)(osx|win)).*\]\s*$"
@@ -129,7 +129,7 @@ def build_all(recipes_dir, arch):
     for folder in folders:
         cbc = os.path.join(recipes_dir, folder, "conda_build_config.yaml")
         if os.path.exists(cbc):
-            with open(cbc, "r") as f:
+            with open(cbc) as f:
                 lines = f.readlines()
             pat = re.compile(
                 r"^([^\#]*?)\s+\#\s\[.*(not\s(osx|unix)|(?<!not\s)(linux|win)).*\]\s*$"
@@ -177,7 +177,7 @@ def build_all(recipes_dir, arch):
     if channel_urls is None:
         channel_urls = [*LOCAL_CHANNELS, "conda-forge"]
 
-    with open(variant_config_file, "r") as f:
+    with open(variant_config_file) as f:
         variant_text = "".join(f.readlines())
 
     if deployment_version != (0, 0):
@@ -456,7 +456,7 @@ def read_mambabuild(recipes_dir):
             continue
         cf = os.path.join(recipes_dir, folder, "conda-forge.yml")
         if os.path.exists(cf):
-            with open(cf, "r") as f:
+            with open(cf) as f:
                 cfy = yaml.safe_load(f.read())
             conda_build_tools.append(cfy.get("conda_build_tool", "conda-build"))
         else:
