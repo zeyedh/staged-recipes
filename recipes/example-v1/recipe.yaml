@@ -31,9 +31,9 @@ source:
   # sha256 is the preferred checksum -- you can get it for a file with:
   #  `openssl sha256 <file name>`,
   # or, in one go without keeping the file with:
-  # `curl -L <url> | sha256
-  # You may need the packages or openssl and/or curl, available on conda-forge:
-  #  `conda install openssl curl -c conda-forge``
+  # `curl -L <url> | openssl sha256`
+  # You may need the packages openssl and/or curl, available on conda-forge:
+  #  `conda install openssl curl -c conda-forge`
 
 build:
   # Uncomment the following line if the package is pure Python and the recipe is exactly the same for all platforms.
