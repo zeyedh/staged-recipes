@@ -67,6 +67,8 @@ def verify_config(ns):
         os.path.basename(f)[:-5]
         for f in glob.glob(f".ci_support/{choices_filter}.yaml")
     }
+    if not valid_configs:
+        raise ValueError(f"no configs match '{choices_filter}.yaml' in .ci_support")
     if choices_filter != "*":
         print(f"filtering for '{choices_filter}.yaml' configs")
     print(f"valid configs are {valid_configs}")
