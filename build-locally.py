@@ -81,7 +81,7 @@ def prompt_for_config(valid_configs):
 def verify_config(ns):
     choices_filter = ns.filter or "*"
     valid_configs = {
-        os.path.basename(f)[:-5]
+        os.path.splitext(os.path.basename(f))[0]
         for f in glob.glob(f".ci_support/{choices_filter}.yaml")
     }
     if not valid_configs:
