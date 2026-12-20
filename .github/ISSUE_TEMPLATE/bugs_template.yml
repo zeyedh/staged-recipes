@@ -17,4 +17,4 @@ body:
   - type: textarea
     id: comment
     attributes:
-       label: "Bug:"
+      label: "Bug:"
