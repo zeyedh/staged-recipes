@@ -325,7 +325,7 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    gh = github.Github(auth=github.Auth.Token(os.getenv("GH_TOKEN")))
+    gh = github.Github(auth=github.Auth.Token(os.environ["GH_TOKEN"]))
     repo = gh.get_repo(f"{args.owner}/staged-recipes")
     pr = repo.get_pull(args.pr_num)
 
