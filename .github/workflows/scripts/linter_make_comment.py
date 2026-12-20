@@ -41,7 +41,7 @@ if __name__ == "__main__":
         "--head-repo-owner", type=str, required=True, help="the head repo owner"
     )
     parser.add_argument(
-        "--workflow-run-id", type=int, required=True, help="the ID of the workflor run"
+        "--workflow-run-id", type=int, required=True, help="the ID of the workflow run"
     )
     parser.add_argument(
         "--head-sha", type=str, required=True, help="the head SHA of the PR"
