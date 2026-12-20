@@ -74,7 +74,7 @@ def _lint_recipes(gh, pr):
                 )
                 extra_edits = True
             else:
-                if fname.count('/') < 2:
+                if fname.count("/") < 2:
                     lints[fname].append(
                         "Do not add or edit files directly inside the `recipes/` root directory. "
                         "Please place all files for your recipe inside a subdirectory: `recipes/<feedstock-name>/`."
