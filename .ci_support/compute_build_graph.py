@@ -96,7 +96,7 @@ def _git_changed_files(git_rev, stop_rev=None, git_root=""):
     if not git_root:
         git_root = os.getcwd()
     if stop_rev:
-        git_rev = "{0}..{1}".format(git_rev, stop_rev)
+        git_rev = f"{git_rev}..{stop_rev}"
     print("Changed files from:", git_rev, stop_rev, git_root)
     output = subprocess.check_output(
         [
@@ -130,7 +130,7 @@ def _get_base_folders(base_dir, changed_files):
 
 def git_changed_submodules(git_rev="HEAD@{1}", stop_rev=None, git_root="."):
     if stop_rev is not None:
-        git_rev = "{0}..{1}".format(git_rev, stop_rev)
+        git_rev = f"{git_rev}..{stop_rev}"
     diff_script = str(
         importlib.resources.files("conda_concourse_ci") / "diff-script.sh"
     )
@@ -152,7 +152,7 @@ def git_changed_submodules(git_rev="HEAD@{1}", stop_rev=None, git_root="."):
 
 def git_new_submodules(git_rev="HEAD@{1}", stop_rev=None, git_root="."):
     if stop_rev is not None:
-        git_rev = "{0}..{1}".format(git_rev, stop_rev)
+        git_rev = f"{git_rev}..{stop_rev}"
 
     new_submodule_script = str(
         importlib.resources.files("conda_concourse_ci") / "new-submodule-script.sh"
@@ -167,7 +167,7 @@ def git_new_submodules(git_rev="HEAD@{1}", stop_rev=None, git_root="."):
 
 def git_renamed_folders(git_rev="HEAD@{1}", stop_rev=None, git_root="."):
     if stop_rev is not None:
-        git_rev = "{0}..{1}".format(git_rev, stop_rev)
+        git_rev = f"{git_rev}..{stop_rev}"
 
     rename_script = str(
         importlib.resources.files("conda_concourse_ci") / "rename-script.sh"
@@ -246,7 +246,7 @@ def _get_or_render_metadata(meta_file_or_recipe_dir, worker, finalize, config=No
     platform = worker["platform"]
     arch = str(worker["arch"])
     if (meta_file_or_recipe_dir, platform, arch) not in _rendered_recipes:
-        print("rendering {0} for {1}".format(meta_file_or_recipe_dir, worker["label"]))
+        print(f"rendering {meta_file_or_recipe_dir} for {worker['label']}")
         _rendered_recipes[(meta_file_or_recipe_dir, platform, arch)] = api.render(
             meta_file_or_recipe_dir,
             platform=platform,
@@ -354,11 +354,11 @@ def add_intradependencies(graph):
 
         test_requires = m.meta.get("test", {}).get("requires", [])
 
-        log.info("node: {}".format(node))
+        log.info(f"node: {node}")
         log.info("   build: {}".format(m.ms_depends("build")))
         log.info("   host: {}".format(m.ms_depends("host")))
         log.info("   run: {}".format(m.ms_depends("run")))
-        log.info("   test: {}".format(test_requires))
+        log.info(f"   test: {test_requires}")
 
         deps = set(
             m.ms_depends("build")
@@ -482,7 +482,7 @@ def construct_graph(
     for folder in folders:
         recipe_dir = os.path.join(recipes_dir, folder)
         if not os.path.isdir(recipe_dir):
-            raise ValueError("Specified folder {} does not exist".format(recipe_dir))
+            raise ValueError(f"Specified folder {recipe_dir} does not exist")
         add_recipe_to_graph(
             recipe_dir,
             graph,
@@ -512,13 +512,8 @@ def _installable(name, version, build_string, config, conda_resolve):
     installable = conda_resolve.find_matches(ms)
     if not installable:
         log.warning(
-            "Dependency {name}, version {ver} is not installable from your "
-            "channels: {channels} with subdir {subdir}.  Seeing if we can build it...".format(
-                name=name,
-                ver=version,
-                channels=config.channel_urls,
-                subdir=config.host_subdir,
-            )
+            f"Dependency {name}, version {version} is not installable from your "
+            f"channels: {config.channel_urls} with subdir {config.host_subdir}.  Seeing if we can build it..."
         )
     return installable
 
@@ -599,8 +594,8 @@ def add_dependency_nodes_and_edges(
             )
             if not dep_name:
                 raise ValueError(
-                    "Tried to build recipe {0} as dependency, which is skipped "
-                    "in meta.yaml".format(recipe_dir)
+                    f"Tried to build recipe {recipe_dir} as dependency, which is skipped "
+                    "in meta.yaml"
                 )
             graph.add_edge(node, dep_name)
 
