@@ -40,7 +40,7 @@ def get_host_platform():
 
 def get_config_name(arch):
     platform = get_host_platform()
-    return os.environ.get("CONFIG", "{}{}".format(platform, arch))
+    return os.environ.get("CONFIG", f"{platform}{arch}")
 
 
 def build_all(recipes_dir, arch):
@@ -56,9 +56,7 @@ def build_all(recipes_dir, arch):
 
     platform = get_host_platform()
     script_dir = os.path.dirname(os.path.realpath(__file__))
-    variant_config_file = os.path.join(
-        script_dir, "{}.yaml".format(get_config_name(arch))
-    )
+    variant_config_file = os.path.join(script_dir, f"{get_config_name(arch)}.yaml")
 
     has_meta_yaml = False
     has_recipe_yaml = False
@@ -298,9 +296,7 @@ def get_config(arch, channel_urls):
     # https://github.com/conda/conda-build/blob/3.21.8/conda_build/variants.py#L175-L181
     # we need to make sure not to use variant_configs here, otherwise
     # staged-recipes PRs cannot override anything using the recipe-cbc.
-    exclusive_config_file = os.path.join(
-        script_dir, "{}.yaml".format(get_config_name(arch))
-    )
+    exclusive_config_file = os.path.join(script_dir, f"{get_config_name(arch)}.yaml")
     if os.path.exists(exclusive_config_file):
         exclusive_config_files.append(exclusive_config_file)
 
@@ -326,7 +322,7 @@ def build_folders(recipes_dir, folders, arch, channel_urls):
     worker = {
         "platform": platform,
         "arch": arch,
-        "label": "{}-{}".format(platform, arch),
+        "label": f"{platform}-{arch}",
     }
 
     G = construct_graph(
@@ -342,9 +338,7 @@ def build_folders(recipes_dir, folders, arch, channel_urls):
     order.reverse()
 
     print(
-        "Computed that there are {} distributions to build from {} recipes".format(
-            len(order), len(folders)
-        )
+        f"Computed that there are {len(order)} distributions to build from {len(folders)} recipes"
     )
     if not order:
         print("Nothing to do")
