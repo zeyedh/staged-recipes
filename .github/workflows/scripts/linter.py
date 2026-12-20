@@ -256,18 +256,16 @@ def _lint_recipes(gh, pr):
         if maintainers:
             for maintainer in maintainers:
                 if "/" in maintainer:
-                    res = maintainer.split("/", 1)
-                    if len(res) == 2:
-                        org, team = res
-                        if org != "conda-forge":
-                            lints[fname].append(
-                                "Only conda-forge teams can be team maintainers."
-                                f" {maintainer} is not a team in conda-forge."
-                            )
-                    else:
+                    org, _, team = maintainer.partition("/")
+                    if not org or not team or "/" in team:
                         lints[fname].append(
                             f'Maintainer team "{maintainer}" is not in the '
                             'correct format. Please use "org/team" format.'
+                        )
+                    elif org != "conda-forge":
+                        lints[fname].append(
+                            "Only conda-forge teams can be team maintainers."
+                            f" {maintainer} is not a team in conda-forge."
                         )
 
         # 7. Check that feedstock-name is defined if recipe is multi-output
