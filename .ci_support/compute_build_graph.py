@@ -417,7 +417,7 @@ def collapse_subpackage_nodes(graph):
             node_groups[meta_path] = group
 
     for recipe_path, group in node_groups.items():
-        for variant, subgroup in group.items():
+        for subgroup in group.values():
             # if no node is the top-level recipe (only outputs, no top-level output), need to obtain
             #     package/name from recipe given by common recipe path.
             subpackages = subgroup.get("subpackages")
@@ -702,7 +702,7 @@ def expand_run(
         )
 
         if steps >= 0:
-            for step in range(steps):
+            for _ in range(steps):
                 downstream = expand_step(graph, full_graph, downstream)
         else:
             while True:
