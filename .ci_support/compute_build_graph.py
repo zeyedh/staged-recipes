@@ -514,7 +514,7 @@ def _installable(name, version, build_string, config, conda_resolve):
     )
     installable = conda_resolve.find_matches(ms)
     if not installable:
-        log.warn(
+        log.warning(
             "Dependency {name}, version {ver} is not installable from your "
             "channels: {channels} with subdir {subdir}.  Seeing if we can build it...".format(
                 name=name,
