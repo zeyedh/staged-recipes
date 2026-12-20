@@ -118,7 +118,7 @@ artifacts will be available under `build_artifacts`.
 
 If you have never used conda-forge before, you may need a conda-compatible
 package manager, such as `conda`, `mamba`, or `micromamba`.
-`$CONDA_EXE`, the "well-known" environment variable is used for
+`$CONDA_EXE`, the "well-known" environment variable for
 "_a conda package manager in an activated POSIX shell session,_" is used
 throughout this document.
 
